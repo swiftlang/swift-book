@@ -14,20 +14,68 @@ within the constraints of the grammar that are specified below.
 This behavior is referred to as *longest match*
 or *maximal munch*.
 
+## Control Characters
+
+Non-printable characters used to control a computer.
+
+See Unicode 18.0.0 standard for [C0 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0000/) and [C1 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0080/).
+
+### Disallowed Control Characters
+
+Characters not allowed in source file outside of comments.
+
+- Start of heading (U+0001)
+- Start of text (U+0002)
+- End of text (U+0003)
+- End of transmission (U+0004)
+- Enquiry (U+0005)
+- Acknowledge (U+0006)
+- Bell (U+0007)
+- Backspace (U+0008)
+- Shift out (U+000E)
+- Shift in (U+000F)
+- Data link escape (U+0010)
+- Device control 1 (U+0011)
+- Device control 2 (U+0012)
+- Device control 3 (U+0013)
+- Device control 4 (U+0014)
+- Negative acknowledge (U+0015)
+- Synchronous idle (U+0016)
+- End of transmission block (U+0017)
+- Cancel (U+0018)
+- End of medium (U+0019)
+- Substitute (U+001A)
+- Escape (U+001B)
+- File separator (U+001C)
+- Group separator (U+001D)
+- Record separator (U+001E)
+- Unit separator (U+001F)
+
+### Whitespace Control Characters
+
+Characters considered whitespace.
+
+- Horizontal tab (U+0009)
+- Line feed (U+000A)
+- Carriage return (U+000D)
+- Vertical tab (U+000B)
+- Form feed (U+000C)
+- Next line (U+0085)
+- Null (U+0000)
+
 ## Whitespace and Comments
 
 Whitespace has two uses: to separate tokens in the source file
 and to distinguish between prefix, postfix, and infix operators
 (see <doc:LexicalStructure#Operators>),
 but is otherwise ignored.
+
 The following characters are considered whitespace:
-space (U+0020),
-line feed (U+000A),
-carriage return (U+000D),
-horizontal tab (U+0009),
-vertical tab (U+000B),
-form feed (U+000C)
-and null (U+0000).
+
+- Space (U+0020),
+- <doc:LexicalStructure#Whitespace-Control-Characters>
+- Line separator (U+2028)
+- Paragraph separator (U+2029)
 
 <!--
   Whitespace characters are listed roughly from
@@ -114,14 +162,10 @@ https://github.com/swiftlang/swift-markdown/issues/93
 
 A raw identifier can contain any Unicode scalar value except the following:
 
+- <doc:LexicalStructure#Disallowed-Control-Characters>
 - Backtick (`` ` ``)
 - Backslash (`\`)
-- Null (U+0000)
-- Horizontal tab (U+0009)
-- Line feed (U+000A)
-- Vertical tab (U+000B)
 - Carriage return (U+000D)
-- Next line (U+0085)
 - Nonbreaking space (U+00A0)
 - Ogham space mark (U+1680)
 - En quad (U+2000)
@@ -135,8 +179,6 @@ A raw identifier can contain any Unicode scalar value except the following:
 - Punctuation space (U+2008)
 - Thin space (U+2009)
 - Hair space (U+200A)
-- Line separator (U+2028)
-- Paragraph separator (U+2029)
 - Narrow nonbreaking space (U+202F)
 - Medium mathematical space (U+205F)
 - Ideographic space (U+3000)
@@ -145,16 +187,6 @@ A raw identifier can contain any Unicode scalar value except the following:
 The list above states the rules from SE-0451 without nested negation.
 The acceptance revision (https://forums.swift.org/t/76387)
 lists the rules as follows:
-
->>>
-The only whitespace that should be permitted in a raw identifier is
-`Pattern_White_Space` (which is stable), minus line/paragraph separators, and
-minus any already forbidden ASCII characters (like U+0009). That leaves
-{U+0020, U+200E, U+200F}.
-
-All other `White_Space` not in the set above, as defined in the Unicode 16.0.0
-standard, should be forbidden.
->>>
 
 The list above also avoids discussing whitespace characters
 using a different definition of whitespace
@@ -182,14 +214,12 @@ from what's in the Whitespace and Comments section above.
 From https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 -->
 
-Raw identifiers can contain whitespace,
-but can't consist of only whitespace.
-In a raw identifier,
-a left-to-right mark (U+200E) or right-to-left mark (U+200F)
-is allowed and considered whitespace.
-Raw identifiers can contain operator characters,
-as described in <doc:LexicalStructure#Operators>,
-but can't consist of only operator characters.
+Raw identifiers can contain but cannot consist only of following characters:
+
+- Space (U+0020)
+- left-to-right mark (U+200E)
+- right-to-left mark (U+200F)
+- <doc:LexicalStructure#Operators>
 
 > Note:
 > Prior to Swift 6.2,
