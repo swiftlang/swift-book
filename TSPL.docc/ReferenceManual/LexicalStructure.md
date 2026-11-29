@@ -162,7 +162,7 @@ https://github.com/swiftlang/swift-markdown/issues/93
 
 A raw identifier can contain any Unicode scalar value except the following:
 
-- <doc:LexicalStructure#Disallowed-Control-Characters>
+- <doc:LexicalStructure#Control-Characters>
 - Backtick (`` ` ``)
 - Backslash (`\`)
 - Carriage return (U+000D)
