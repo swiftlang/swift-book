@@ -216,11 +216,14 @@ from what's in the Whitespace and Comments section above.
 From https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 -->
 
-Raw identifiers can contain but cannot consist only of following characters:
+Raw identifiers cannot consist only of the following characters:
 
 - Space (U+0020)
 - left-to-right mark (U+200E)
 - right-to-left mark (U+200F)
+
+Nor only of:
+
 - <doc:LexicalStructure#Operators>
 
 > Note:
