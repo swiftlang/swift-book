@@ -833,7 +833,7 @@ without changing the value of the resulting string.
 Special characters
 can be included in string literals
 of both the single-line and multiline forms
-using the following escape sequences, for example:
+using the following escape sequences:
 
 - Null character (`\0`)
 - Backslash (`\\`)
