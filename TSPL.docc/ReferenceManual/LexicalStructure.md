@@ -20,7 +20,7 @@ Non-printable characters used to control a computer.
 
 See Unicode standard for [C0 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0000/) and [C1 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0080/).
 
-### Disallowed Control Characters
+### C0 Control Characters
 
 Characters not allowed in source file outside of comments.
 
@@ -50,6 +50,8 @@ Characters not allowed in source file outside of comments.
 - Group separator (U+001D)
 - Record separator (U+001E)
 - Unit separator (U+001F)
+- Delete (U+007F)
+
 
 ### Whitespace Control Characters
 
@@ -162,7 +164,7 @@ https://github.com/swiftlang/swift-markdown/issues/93
 
 A raw identifier can contain any Unicode scalar value except the following:
 
-- <doc:LexicalStructure#Control-Characters>
+- <doc:LexicalStructure#C0-Control-Characters>
 - Backtick (`` ` ``)
 - Backslash (`\`)
 - Carriage return (U+000D)
