@@ -52,6 +52,42 @@ Characters not allowed in source file outside of comments.
 - Unit separator (U+001F)
 - Delete (U+007F)
 
+### C1 Control Characters
+
+Characters not allowed between tokens.
+
+- (U+0080)
+- (U+0081)
+- Break permitted here (U+0082)
+- No break here (U+0083)
+- (U+0084)
+- Next line (U+0085)
+- Start of selected area (U+0086)
+- End of selected area (U+0087)
+- Character tabulation set (U+0088)
+- Character tabulation with justification (U+0089)
+- Line tabulation set (U+008A)
+- Partial line forward (U+008B)
+- Partial line backward (U+008C)
+- Reverse line feed (U+008D)
+- Single shift two (U+008E)
+- Single shift three (U+008F)
+- Device control string (U+0090)
+- Private use one (U+0091)
+- Private use two (U+0092)
+- Set transmit state (U+0093)
+- Cancel character (U+0094)
+- Message waiting (U+0095)
+- Start of guarded area (U+0096)
+- End of guarded area (U+0097)
+- Start of string (U+0098)
+- (U+0099)
+- Single character introducer (U+009A)
+- Control sequence introducer (U+009B)
+- String terminator (U+009C)
+- Operating system command (U+009D)
+- Privacy message (U+009E)
+- Application program command (U+009F)
 
 ### Whitespace Control Characters
 
