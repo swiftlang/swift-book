@@ -14,26 +14,124 @@ within the constraints of the grammar that are specified below.
 This behavior is referred to as *longest match*
 or *maximal munch*.
 
+## Control Characters
+
+Non-printable characters used to control a computer.
+
+See Unicode standard for [C0 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0000/) and [C1 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0080/).
+
+### C0 Control Characters
+
+Characters not allowed in source file outside of comments.
+
+- Start of heading (U+0001)
+- Start of text (U+0002)
+- End of text (U+0003)
+- End of transmission (U+0004)
+- Enquiry (U+0005)
+- Acknowledge (U+0006)
+- Bell (U+0007)
+- Backspace (U+0008)
+- Shift out (U+000E)
+- Shift in (U+000F)
+- Data link escape (U+0010)
+- Device control 1 (U+0011)
+- Device control 2 (U+0012)
+- Device control 3 (U+0013)
+- Device control 4 (U+0014)
+- Negative acknowledge (U+0015)
+- Synchronous idle (U+0016)
+- End of transmission block (U+0017)
+- Cancel (U+0018)
+- End of medium (U+0019)
+- Substitute (U+001A)
+- Escape (U+001B)
+- File separator (U+001C)
+- Group separator (U+001D)
+- Record separator (U+001E)
+- Unit separator (U+001F)
+- Delete (U+007F)
+
+### C1 Control Characters
+
+Characters not allowed between tokens.
+
+- (U+0080)
+- (U+0081)
+- Break permitted here (U+0082)
+- No break here (U+0083)
+- (U+0084)
+- Next line (U+0085)
+- Start of selected area (U+0086)
+- End of selected area (U+0087)
+- Character tabulation set (U+0088)
+- Character tabulation with justification (U+0089)
+- Line tabulation set (U+008A)
+- Partial line forward (U+008B)
+- Partial line backward (U+008C)
+- Reverse line feed (U+008D)
+- Single shift two (U+008E)
+- Single shift three (U+008F)
+- Device control string (U+0090)
+- Private use one (U+0091)
+- Private use two (U+0092)
+- Set transmit state (U+0093)
+- Cancel character (U+0094)
+- Message waiting (U+0095)
+- Start of guarded area (U+0096)
+- End of guarded area (U+0097)
+- Start of string (U+0098)
+- (U+0099)
+- Single character introducer (U+009A)
+- Control sequence introducer (U+009B)
+- String terminator (U+009C)
+- Operating system command (U+009D)
+- Privacy message (U+009E)
+- Application program command (U+009F)
+
+### Whitespace Control Characters
+
+Characters considered whitespace.
+
+- Horizontal tab (U+0009)
+- Line feed (U+000A)
+- Carriage return (U+000D)
+- Vertical tab (U+000B)
+- Form feed (U+000C)
+- Null (U+0000)
+
+### Separator Control Characters
+
+Characters considered separator.
+
+- Next line (U+0085)
+
 ## Whitespace and Comments
 
 Whitespace has two uses: to separate tokens in the source file
 and to distinguish between prefix, postfix, and infix operators
 (see <doc:LexicalStructure#Operators>),
 but is otherwise ignored.
+
 The following characters are considered whitespace:
-space (U+0020),
-line feed (U+000A),
-carriage return (U+000D),
-horizontal tab (U+0009),
-vertical tab (U+000B),
-form feed (U+000C)
-and null (U+0000).
+
+- Space (U+0020),
+- <doc:LexicalStructure#Whitespace-Control-Characters>
 
 <!--
   Whitespace characters are listed roughly from
   most salient/common to least,
   not in order of Unicode scalar value.
 -->
+
+### Separator Characters
+
+Characters considered separators, not allowed in source file outside of comments,
+string literals, and regex literals:
+
+- <doc:LexicalStructure#Separator-Control-Characters>
+- Line separator (U+2028)
+- Paragraph separator (U+2029)
 
 Comments are treated as whitespace by the compiler.
 Single line comments begin with `//`
@@ -114,14 +212,11 @@ https://github.com/swiftlang/swift-markdown/issues/93
 
 A raw identifier can contain any Unicode scalar value except the following:
 
+- <doc:LexicalStructure#C0-Control-Characters>
+- <doc:LexicalStructure#Whitespace-Control-Characters>
+- <doc:LexicalStructure#Separator-Characters>
 - Backtick (`` ` ``)
 - Backslash (`\`)
-- Null (U+0000)
-- Horizontal tab (U+0009)
-- Line feed (U+000A)
-- Vertical tab (U+000B)
-- Carriage return (U+000D)
-- Next line (U+0085)
 - Nonbreaking space (U+00A0)
 - Ogham space mark (U+1680)
 - En quad (U+2000)
@@ -135,26 +230,12 @@ A raw identifier can contain any Unicode scalar value except the following:
 - Punctuation space (U+2008)
 - Thin space (U+2009)
 - Hair space (U+200A)
-- Line separator (U+2028)
-- Paragraph separator (U+2029)
 - Narrow nonbreaking space (U+202F)
 - Medium mathematical space (U+205F)
 - Ideographic space (U+3000)
 
 <!--
-The list above states the rules from SE-0451 without nested negation.
-The acceptance revision (https://forums.swift.org/t/76387)
-lists the rules as follows:
-
->>>
-The only whitespace that should be permitted in a raw identifier is
-`Pattern_White_Space` (which is stable), minus line/paragraph separators, and
-minus any already forbidden ASCII characters (like U+0009). That leaves
-{U+0020, U+200E, U+200F}.
-
-All other `White_Space` not in the set above, as defined in the Unicode 16.0.0
-standard, should be forbidden.
->>>
+The list above states the rules from SE-0451, the accepted revision (https://forums.swift.org/t/76387), without nested negation.
 
 The list above also avoids discussing whitespace characters
 using a different definition of whitespace
@@ -182,14 +263,15 @@ from what's in the Whitespace and Comments section above.
 From https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 -->
 
-Raw identifiers can contain whitespace,
-but can't consist of only whitespace.
-In a raw identifier,
-a left-to-right mark (U+200E) or right-to-left mark (U+200F)
-is allowed and considered whitespace.
-Raw identifiers can contain operator characters,
-as described in <doc:LexicalStructure#Operators>,
-but can't consist of only operator characters.
+Raw identifiers cannot consist only of the following characters:
+
+- Space (U+0020)
+- left-to-right mark (U+200E)
+- right-to-left mark (U+200F)
+
+Nor only of:
+
+- <doc:LexicalStructure#Operators>
 
 > Note:
 > Prior to Swift 6.2,
@@ -257,8 +339,11 @@ https://github.com/swiftlang/swift-markdown/issues/93
 > *property-wrapper-projection* → **`$`** *identifier-characters*
 >
 > *raw-identifier* → **`` ` ``** *raw-identifier-characters* **`` ` ``** \
-> *raw-identifier-character* → Any Unicode scalar value except  **`` ` ``**,  **`\`**, U+0000, U+000A, or U+000D
+> *raw-identifier-character* → Any Unicode scalar value except **`` ` ``**, **`\`**, U+0000–U+001F, U+007F, U+0085, U+00A0, U+1680, U+2000–U+200A, U+2028–U+2029, U+202F, U+205F, or U+3000 \
 > *raw-identifier-characters* → *raw-identifier-character* *raw-identifier-characters*_?_
+>
+> A *raw-identifier* cannot consist only of U+0020, U+200E, and U+200F. \
+> A *raw-identifier* cannot consist only of *operator-character*.
 
 ## Keywords and Punctuation
 
@@ -988,11 +1073,11 @@ let textB = "Hello world"
 >
 > *quoted-text* → *quoted-text-item* *quoted-text*_?_ \
 > *quoted-text-item* → *escaped-character* \
-> *quoted-text-item* → Any Unicode scalar value except  **`"`**,  **`\`**, U+000A, or U+000D
+> *quoted-text-item* → Any Unicode scalar value except **`"`**, **`\`**, U+0001–U+001F, or U+007F
 >
 > *multiline-quoted-text* → *multiline-quoted-text-item* *multiline-quoted-text*_?_ \
 > *multiline-quoted-text-item* → *escaped-character* \
-> *multiline-quoted-text-item* → Any Unicode scalar value except  **`\`** \
+> *multiline-quoted-text-item* → Any Unicode scalar value except **`\`**, U+0001–U+0008, U+000B–U+000C, U+000E–U+001F, or U+007F \
 > *multiline-quoted-text-item* → *escaped-newline*
 >
 > *interpolated-string-literal* → *string-literal-opening-delimiter* *interpolated-text*_?_ *string-literal-closing-delimiter* \
