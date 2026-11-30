@@ -98,8 +98,13 @@ Characters considered whitespace.
 - Carriage return (U+000D)
 - Vertical tab (U+000B)
 - Form feed (U+000C)
-- Next line (U+0085)
 - Null (U+0000)
+
+### Separator Control Characters
+
+Characters considered separator.
+
+- Next line (U+0085)
 
 ## Whitespace and Comments
 
@@ -112,14 +117,21 @@ The following characters are considered whitespace:
 
 - Space (U+0020),
 - <doc:LexicalStructure#Whitespace-Control-Characters>
-- Line separator (U+2028)
-- Paragraph separator (U+2029)
 
 <!--
   Whitespace characters are listed roughly from
   most salient/common to least,
   not in order of Unicode scalar value.
 -->
+
+### Separator Characters
+
+Characters considered separators, not allowed in source file outside of comments,
+string literals, and regex literals:
+
+- <doc:LexicalStructure#Separator-Control-Characters>
+- Line separator (U+2028)
+- Paragraph separator (U+2029)
 
 Comments are treated as whitespace by the compiler.
 Single line comments begin with `//`
@@ -201,9 +213,10 @@ https://github.com/swiftlang/swift-markdown/issues/93
 A raw identifier can contain any Unicode scalar value except the following:
 
 - <doc:LexicalStructure#C0-Control-Characters>
+- <doc:LexicalStructure#Whitespace-Control-Characters>
+- <doc:LexicalStructure#Separator-Characters>
 - Backtick (`` ` ``)
 - Backslash (`\`)
-- Carriage return (U+000D)
 - Nonbreaking space (U+00A0)
 - Ogham space mark (U+1680)
 - En quad (U+2000)
