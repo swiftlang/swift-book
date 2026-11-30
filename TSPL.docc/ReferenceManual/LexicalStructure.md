@@ -18,7 +18,7 @@ or *maximal munch*.
 
 Non-printable characters used to control a computer.
 
-See Unicode 18.0.0 standard for [C0 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0000/) and [C1 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0080/).
+See Unicode standard for [C0 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0000/) and [C1 controls](https://www.unicode.org/Public/18.0.0/charts/nameslist/0080/).
 
 ### Disallowed Control Characters
 
@@ -828,7 +828,7 @@ without changing the value of the resulting string.
 Special characters
 can be included in string literals
 of both the single-line and multiline forms
-using the following escape sequences:
+using the following escape sequences, for example:
 
 - Null character (`\0`)
 - Backslash (`\\`)
