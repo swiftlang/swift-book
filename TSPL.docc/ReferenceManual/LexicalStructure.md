@@ -235,9 +235,7 @@ A raw identifier can contain any Unicode scalar value except the following:
 - Ideographic space (U+3000)
 
 <!--
-The list above states the rules from SE-0451 without nested negation.
-The acceptance revision (https://forums.swift.org/t/76387)
-lists the rules as follows:
+The list above states the rules from SE-0451, the accepted revision (https://forums.swift.org/t/76387), without nested negation.
 
 The list above also avoids discussing whitespace characters
 using a different definition of whitespace
@@ -341,8 +339,11 @@ https://github.com/swiftlang/swift-markdown/issues/93
 > *property-wrapper-projection* → **`$`** *identifier-characters*
 >
 > *raw-identifier* → **`` ` ``** *raw-identifier-characters* **`` ` ``** \
-> *raw-identifier-character* → Any Unicode scalar value except  **`` ` ``**,  **`\`**, U+0000, U+000A, or U+000D
+> *raw-identifier-character* → Any Unicode scalar value except **`` ` ``**, **`\`**, U+0000–U+001F, U+007F, U+0085, U+00A0, U+1680, U+2000–U+200A, U+2028–U+2029, U+202F, U+205F, or U+3000 \
 > *raw-identifier-characters* → *raw-identifier-character* *raw-identifier-characters*_?_
+>
+> A *raw-identifier* cannot consist only of U+0020, U+200E, and U+200F. \
+> A *raw-identifier* cannot consist only of *operator-character*.
 
 ## Keywords and Punctuation
 
@@ -1072,11 +1073,11 @@ let textB = "Hello world"
 >
 > *quoted-text* → *quoted-text-item* *quoted-text*_?_ \
 > *quoted-text-item* → *escaped-character* \
-> *quoted-text-item* → Any Unicode scalar value except  **`"`**,  **`\`**, U+000A, or U+000D
+> *quoted-text-item* → Any Unicode scalar value except **`"`**, **`\`**, U+0001–U+001F, or U+007F
 >
 > *multiline-quoted-text* → *multiline-quoted-text-item* *multiline-quoted-text*_?_ \
 > *multiline-quoted-text-item* → *escaped-character* \
-> *multiline-quoted-text-item* → Any Unicode scalar value except  **`\`** \
+> *multiline-quoted-text-item* → Any Unicode scalar value except **`\`**, U+0001–U+0008, U+000B–U+000C, U+000E–U+001F, or U+007F \
 > *multiline-quoted-text-item* → *escaped-newline*
 >
 > *interpolated-string-literal* → *string-literal-opening-delimiter* *interpolated-text*_?_ *string-literal-closing-delimiter* \
