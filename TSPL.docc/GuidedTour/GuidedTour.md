@@ -1367,7 +1367,7 @@ print(triangleAndSquare.triangle.sideLength)
              }
          }
          var square: Square {
-             willSet {
+             didSet {
                  triangle.sideLength = newValue.sideLength
              }
          }
