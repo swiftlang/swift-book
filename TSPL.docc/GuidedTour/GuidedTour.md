@@ -1337,8 +1337,8 @@ class TriangleAndSquare {
         }
     }
     var square: Square {
-        willSet {
-            triangle.sideLength = newValue.sideLength
+        didSet {
+            triangle.sideLength = square.sideLength
         }
     }
     init(size: Double, name: String) {
