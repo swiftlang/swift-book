@@ -450,6 +450,27 @@ This is the end of the first multiline comment. */
 Nested multiline comments enable you to comment out large blocks of code quickly and easily,
 even if the code already contains multiline comments.
 
+Swift also has documentation comments,
+which you write with three forward-slashes (`///`)
+or with a multiline comment that begins with two asterisks (`/**`).
+Documentation comments describe the symbol that follows them ---
+such as a function, type, or property.
+Tools read these comments to generate reference documentation for your code,
+so use them for the symbols you want to document,
+and use regular comments for notes about how your code works:
+
+```swift
+/// Returns the sum of two numbers.
+///
+/// - Parameters:
+///   - a: The first number to add.
+///   - b: The second number to add.
+/// - Returns: The sum of `a` and `b`.
+func sum(_ a: Int, _ b: Int) -> Int {
+    return a + b
+}
+```
+
 ## Semicolons
 
 Unlike many other languages,
