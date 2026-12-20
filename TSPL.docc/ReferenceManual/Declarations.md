@@ -249,7 +249,7 @@ see <doc:TheBasics#Constants-and-Variables> and <doc:Properties#Stored-Propertie
 
 > Grammar of a constant declaration:
 >
-> *constant-declaration* → *attributes*_?_ *declaration-modifiers*_?_ **`let`** *pattern-initializer-list*
+> *constant-declaration* → *attributes*_?_ *declaration-modifiers*_?_ **`async`**_?_ **`let`** *pattern-initializer-list*
 >
 > *pattern-initializer-list* → *pattern-initializer* | *pattern-initializer* **`,`** *pattern-initializer-list* \
 > *pattern-initializer* → *pattern* *initializer*_?_ \
