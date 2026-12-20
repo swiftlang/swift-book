@@ -206,7 +206,7 @@ The access control level of a type also affects
 the default access level of that type's *members*
 (its properties, methods, initializers, and subscripts).
 If you define a type's access level as private or file private,
-the default access level of its members will also be private or file private.
+the default access level of its members will be file private.
 If you define a type's access level as internal or public
 (or use the default access level of internal
 without specifying an access level explicitly),
@@ -238,7 +238,7 @@ fileprivate class SomeFilePrivateClass {         // explicitly file-private clas
 }
 
 private class SomePrivateClass {                 // explicitly private class
-    func somePrivateMethod() {}                  // implicitly private class member
+    func someFilePrivateMethod() {}              // implicitly file-private class member
 }
 ```
 
@@ -265,7 +265,7 @@ private class SomePrivateClass {                 // explicitly private class
      }
 
   -> private class SomePrivateClass {                // explicitly private class
-        func somePrivateMethod() {}                  // implicitly private class member
+        func someFilePrivateMethod() {}              // implicitly file-private class member
      }
   ```
 -->
@@ -1259,10 +1259,8 @@ Any type members added in an extension have the same default access level as
 type members declared in the original type being extended.
 If you extend a public or internal type, any new type members you add
 have a default access level of internal.
-If you extend a file-private type, any new type members you add
+If you extend a private or file-private type, any new type members you add
 have a default access level of file private.
-If you extend a private type, any new type members you add
-have a default access level of private.
 
 Alternatively, you can mark an extension with an explicit access-level modifier
 (for example, `private`)
