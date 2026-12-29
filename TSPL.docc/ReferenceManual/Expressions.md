@@ -538,6 +538,7 @@ to make prefix expressions, infix expressions, and postfix expressions.
 >
 > *primary-expression* → *identifier* *generic-argument-clause*_?_ \
 > *primary-expression* → *literal-expression* \
+> *primary-expression* → *sized-array-type* \
 > *primary-expression* → *self-expression* \
 > *primary-expression* → *superclass-expression* \
 > *primary-expression* → *conditional-expression* \
