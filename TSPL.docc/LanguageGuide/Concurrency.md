@@ -626,10 +626,11 @@ let photos = await withTaskGroup(of: Data.self) { group in
 
 Like the previous example,
 this example creates a child task for each photo to download it.
-Unlike the previous example,
-the `for`-`await`-`in` loop waits for the next child task to finish,
-appends the result of that task to the array of results,
-and then continues waiting until all child tasks have finished.
+In both examples,
+the `for`-`await`-`in` loop receives photos
+in the order that the child tasks finish.
+The previous example displays each photo as it arrives.
+This example appends each photo to the array of results.
 Finally,
 the task group returns the array of downloaded photos
 as its overall result.
