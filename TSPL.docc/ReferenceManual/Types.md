@@ -38,6 +38,7 @@ and describes the type inference behavior of Swift.
 >
 > *type* → *function-type* \
 > *type* → *array-type* \
+> *type* → *sized-array-type* \
 > *type* → *dictionary-type* \
 > *type* → *type-identifier* \
 > *type* → *tuple-type* \
@@ -597,6 +598,18 @@ see <doc:CollectionTypes#Arrays>.
 > Grammar of an array type:
 >
 > *array-type* → **`[`** *type* **`]`**
+
+The Swift standard library's `InlineArray` type
+stores a fixed number of elements.
+You can write `[5 of Int]` as shorthand for `InlineArray<5, Int>`.
+The number before `of` specifies the size,
+and the type after `of` specifies the element type.
+For example, `[5 of Int](repeating: 99)` creates an inline array
+that contains five copies of the value `99`.
+
+> Grammar of a sized array type:
+>
+> *sized-array-type* → **`[`** *expression* **`of`** *type* **`]`**
 
 ## Dictionary Type
 
