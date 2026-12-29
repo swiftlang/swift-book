@@ -2118,11 +2118,43 @@ which increments `score` by five.
 Then, before exiting the `if` statement's scope,
 the deferred code is run, which prints `score`.
 
-The code inside of the `defer` always runs,
-regardless of how the program exits that scope.
+Once execution reaches a `defer` statement,
+its code runs when the program exits that scope.
 That includes code like an early exit from a function,
 breaking out of a `for` loop,
 or throwing an error.
+
+If you leave the scope before reaching the `defer` statement,
+its code doesn't run.
+For example, the first call below returns before reaching `defer`.
+
+```swift
+func showFirst(_ numbers: [Int]) {
+    guard let first = numbers.first else { return }
+    defer { print("Done") }
+    print(first)
+}
+showFirst([])
+showFirst([3, 5])
+// Prints "3" and then "Done".
+```
+
+<!--
+  - test: `defer-after-guard`
+
+  ```swifttest
+  -> func showFirst(_ numbers: [Int]) {
+         guard let first = numbers.first else { return }
+         defer { print("Done") }
+         print(first)
+     }
+  -> showFirst([])
+  -> showFirst([3, 5])
+  <- 3
+  <- Done
+  ```
+-->
+
 This behavior makes `defer` useful for operations
 where you need to guarantee a pair of actions happen ---
 like manually allocating and freeing memory,
