@@ -3011,6 +3011,11 @@ extension <#type name#> where <#requirements#> {
 }
 ```
 
+When you extend a generic type with specific type arguments,
+you can use the same shorthand spelling as in a type annotation.
+For example, `extension [String]` is equivalent to `extension Array<String>`.
+The extension applies only to arrays whose elements are strings.
+
 The body of an extension declaration contains zero or more *declarations*.
 These *declarations* can include computed properties, computed type properties,
 instance methods, type methods, initializers, subscript declarations,
@@ -3484,7 +3489,8 @@ extension Array: Loggable where Element: MarkedLoggable { }
 
 > Grammar of an extension declaration:
 >
-> *extension-declaration* → *attributes*_?_ *access-level-modifier*_?_ **`extension`** *type-identifier* *type-inheritance-clause*_?_ *generic-where-clause*_?_ *extension-body* \
+> *extension-declaration* → *attributes*_?_ *access-level-modifier*_?_ **`extension`** *extended-type* *type-inheritance-clause*_?_ *generic-where-clause*_?_ *extension-body* \
+> *extended-type* → *type-identifier* | *array-type* | *dictionary-type* | *optional-type* \
 > *extension-body* → **`{`** *extension-members*_?_ **`}`**
 >
 > *extension-members* → *extension-member* *extension-members*_?_ \
