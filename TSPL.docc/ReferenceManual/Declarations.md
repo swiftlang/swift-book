@@ -107,6 +107,11 @@ it consists of the `import` keyword followed by a module name:
 import <#module#>
 ```
 
+You can write an access-level modifier before `import`
+to limit which declarations can use the imported symbols in their signatures.
+For example, with `internal import`,
+a public function can't use a type from that module as its return type.
+
 Providing more detail limits which symbols are imported ---
 you can specify a specific submodule
 or a specific declaration within a module or submodule.
@@ -126,7 +131,9 @@ import <#module#>.<#submodule#>
 
 > Grammar of an import declaration:
 >
-> *import-declaration* → *attributes*_?_ **`import`** *import-kind*_?_ *import-path*
+> *import-declaration* → *attributes*_?_ *import-access-level*_?_ **`import`** *import-kind*_?_ *import-path*
+>
+> *import-access-level* → **`private`** | **`fileprivate`** | **`internal`** | **`package`** | **`public`**
 >
 > *import-kind* → **`typealias`** | **`struct`** | **`class`** | **`enum`** | **`protocol`** | **`let`** | **`var`** | **`func`** \
 > *import-path* → *identifier* | *identifier* **`.`** *import-path*
