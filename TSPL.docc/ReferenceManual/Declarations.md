@@ -890,6 +890,11 @@ someFunction(a: &x)
 print(x)  // Prints "8"
 ```
 
+For the duration of the call,
+the function has exclusive write access to the argument.
+Even if the original variable is visible inside the function,
+you can access its value only through the in-out parameter.
+
 In-out parameters are passed as follows:
 
 1. When the function is called,
@@ -924,7 +929,7 @@ Accessing the original is a simultaneous access of the value,
 which violates memory exclusivity.
 
 ```swift
-var someValue: Int
+var someValue = 0
 func someFunction(a: inout Int) {
     a += someValue
 }
@@ -937,7 +942,7 @@ For the same reason,
 you can't pass the same value to multiple in-out parameters.
 
 ```swift
-var someValue: Int
+var someValue = 0
 func someFunction(a: inout Int, b: inout Int) {
     a += b
     b += 1
