@@ -1771,8 +1771,13 @@ In this form, each case block consists of the `case` keyword
 followed by one or more enumeration cases, separated by commas.
 The name of each case must be unique.
 Each case can also specify that it stores values of a given type.
-These types are specified in the *associated value types* tuple,
-immediately following the name of the case.
+Write the associated value types in parentheses
+immediately after the case name.
+You can specify a default value for an associated value
+by writing an equal sign (`=`) and an expression after its type.
+For example, given `case fadeIn(duration: Double = 0.3)`,
+you can write `.fadeIn()` to use the default duration
+or `.fadeIn(duration: 1.0)` to supply a different one.
 
 Enumeration cases that store associated values can be used as functions
 that create instances of the enumeration with the specified associated values.
@@ -2042,7 +2047,10 @@ as described in <doc:Patterns#Enumeration-Case-Pattern>.
 > *union-style-enum-member* → *declaration* | *union-style-enum-case-clause* | *compiler-control-statement* \
 > *union-style-enum-case-clause* → *attributes*_?_ **`indirect`**_?_ **`case`** *union-style-enum-case-list* \
 > *union-style-enum-case-list* → *union-style-enum-case* | *union-style-enum-case* **`,`** *union-style-enum-case-list* \
-> *union-style-enum-case* → *enum-case-name* *tuple-type*_?_ \
+> *union-style-enum-case* → *enum-case-name* *enum-case-parameter-clause*_?_ \
+> *enum-case-parameter-clause* → **`(`** *enum-case-parameter-list* **`)`** \
+> *enum-case-parameter-list* → *enum-case-parameter* | *enum-case-parameter* **`,`** *enum-case-parameter-list* \
+> *enum-case-parameter* → *tuple-type-element* *default-argument-clause*_?_ \
 > *enum-name* → *identifier* \
 > *enum-case-name* → *identifier*
 >
