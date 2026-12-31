@@ -1198,7 +1198,7 @@ you can't declare stored properties or initializers in extensions.
 
 To specify an Objective-C category for an extension's members,
 write its name as an argument to the `objc` attribute.
-The name must match an category declared in the Objective-C header file.
+The name must match a category declared in the Objective-C header file.
 For example, if the header contains the following:
 
 ```objc
@@ -1218,9 +1218,9 @@ extension MyClass {
 
 #### Swift Implementation of C Declarations
 
-For a declaration that's defined in an C header,
+For a declaration that's defined in a C header,
 apply the `c` and `implementation` attributes
-to an declaration in Swift that provides the implementation.
+to a declaration in Swift that provides the implementation.
 Other code in Swift treats these implementations
 as if they were implemented in C and imported into Swift.
 The implementation in Swift
